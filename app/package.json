@@ -1,0 +1,16 @@
+{
+  "name": "jenkins-k8s-ci-cd-app",
+  "version": "1.0.0",
+  "description": "Sample Node.js app for Jenkins on Kubernetes CI/CD pipeline",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node tests/sample.test.js"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "http": "0.0.1-security"
+  },
+  "devDependencies": {}
+}

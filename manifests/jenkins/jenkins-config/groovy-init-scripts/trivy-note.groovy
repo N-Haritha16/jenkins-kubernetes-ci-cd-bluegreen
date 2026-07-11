@@ -1,0 +1,2 @@
+println "Reminder: Trivy will be used in pipeline stages via shell steps, scanning images before deployment."
+println "Ensure network egress from agent Pods to reach GitHub releases and your container registry."

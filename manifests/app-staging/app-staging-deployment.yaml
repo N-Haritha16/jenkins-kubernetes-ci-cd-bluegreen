@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci-cd-app-staging
+  namespace: staging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ci-cd-app
+      env: staging
+  template:
+    metadata:
+      labels:
+        app: ci-cd-app
+        env: staging
+    spec:
+      containers:
+        - name: app
+          image: your-registry.io/your-namespace/jenkins-k8s-ci-cd-app:latest
+          # Jenkins will override tag with ${IMAGE_TAG}
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"

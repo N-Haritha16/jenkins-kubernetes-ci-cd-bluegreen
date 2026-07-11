@@ -1,0 +1,14 @@
+jenkins:
+  systemMessage: "Jenkins on Kubernetes CI/CD demo"
+  numExecutors: 0
+
+unclassified:
+  location:
+    url: "http://jenkins.jenkins:8080"
+
+kubernetes:
+  name: "kubernetes"
+  serverUrl: "https://kubernetes.default"
+  namespace: "jenkins"
+  jenkinsUrl: "http://jenkins.jenkins:8080"
+  credentialsId: "in-cluster"

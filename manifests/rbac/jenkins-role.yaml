@@ -1,0 +1,10 @@
+# jenkins-role.yaml  (manage pods/log/exec in jenkins ns)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: jenkins-agent-role
+  namespace: jenkins
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/exec", "pods/log"]
+    verbs: ["create", "delete", "get", "list", "watch", "update"]

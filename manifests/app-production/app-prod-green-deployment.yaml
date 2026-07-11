@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ci-cd-app-green
+  namespace: production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ci-cd-app
+      color: green
+  template:
+    metadata:
+      labels:
+        app: ci-cd-app
+        color: green
+    spec:
+      containers:
+        - name: app
+          image: your-registry.io/your-namespace/jenkins-k8s-ci-cd-app:green
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"

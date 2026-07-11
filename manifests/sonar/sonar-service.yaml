@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonar-qube
+  namespace: jenkins
+spec:
+  type: ClusterIP
+  selector:
+    app: sonar-qube
+  ports:
+    - name: http
+      port: 9000
+      targetPort: 9000
